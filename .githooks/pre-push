@@ -9,6 +9,9 @@
 # redirecting hooksPath doesn't cost this repo its LFS support.
 set -euo pipefail
 
+# Credentials first: cheap, and a leak cannot be taken back once pushed.
+"$(git rev-parse --show-toplevel)/.githooks/secret-scan" || exit 1
+
 echo "pre-push: cargo fmt --all --check"
 cargo fmt --all --check
 
