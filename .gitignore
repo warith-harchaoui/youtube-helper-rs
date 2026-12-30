@@ -1,2 +1,5 @@
 /target
 /.private
+
+# unllm review sessions (local working state)
+.unllm/
